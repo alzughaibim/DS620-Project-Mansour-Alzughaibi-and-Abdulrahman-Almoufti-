@@ -1,4 +1,37 @@
 # Saudi POS Insights
+
+**Saudi Arabia’s weekly point-of-sale activity · 29 June 2025 – 22 March 2026**
+
+| National POS value | National transactions | Riyadh + Jeddah share |
+| ---: | ---: | ---: |
+| **SAR 547.51B** | **8.98B** | **48.24%** |
+
+[Dashboard preview](#dashboard-preview) · [Power BI file (.pbix)](DS620_POS_Project.pbix) · [Project report (PDF)](DS620%20Project%20Mansour%20Alzughaibi%20and%20ABDULRAHMAN%20ALMOUFTI.pdf) · [Presentation (.pptx)](DS620_POS_Presentation.pptx) · [Source data (.xlsx)](DS620_POS_Source.xlsx)
+
+## Dashboard preview
+
+[Overview](#overview) · [Cities](#cities) · [Sectors](#sectors)
+
+These previews cover all 39 observed weeks. Select an image to enlarge it, or open the [Power BI file](DS620_POS_Project.pbix) in Power BI Desktop to use the filters.
+
+### Overview
+
+Weekly national POS value and transaction trends, with a comparison across cities.
+
+[![Power BI Overview with national KPIs and weekly trends](Dashboard_Screenshots/01_Overview.png)](Dashboard_Screenshots/01_Overview.png)
+
+### Cities
+
+City rankings and weekly trends show where POS activity was concentrated.
+
+[![Power BI Cities with city rankings and value-volume comparison](Dashboard_Screenshots/02_Cities.png)](Dashboard_Screenshots/02_Cities.png)
+
+### Sectors
+
+Compare transaction value and volume across 19 main sector categories.
+
+[![Power BI Sectors with sector rankings, trends and matrix](Dashboard_Screenshots/03_Sectors.png)](Dashboard_Screenshots/03_Sectors.png)
+
 ## DS620 - Data Visualization
 
 **Mansour Alzughaibi (G240001633) and Abdulrahman Almoufti (G250000670)**  
