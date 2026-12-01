@@ -67,4 +67,4 @@ National, city, and main-sector aggregates are kept separate. Small source recon
 
 The three full-period images in `../Dashboard_Screenshots/` match the screenshots in `../DS620 Project Mansour Alzughaibi and ABDULRAHMAN ALMOUFTI.pdf` and `../DS620_POS_Presentation.pptx`. These images illustrate the all-slicers-All state used for the reported full-period results.
 
-We acknowledge SAMA as the statistics publisher and KAPSARC as the dataset host. Source citations, terms, team contributions, and the AI-assistance acknowledgment appear in the parent README and academic report.
+We acknowledge SAMA as the statistics publisher and KAPSARC as the dataset host. Source citations, terms, and team contributions appear in the parent README and academic report.
