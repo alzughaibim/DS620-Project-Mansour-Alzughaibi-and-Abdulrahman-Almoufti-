@@ -545,4 +545,4 @@ Source publisher: Saudi Central Bank (SAMA). Dataset host: KAPSARC Data Portal. 
 - Microsoft, Clear all slicers buttons: https://learn.microsoft.com/en-us/power-bi/create-reports/buttons-apply-all-clear-all-slicers
 - Microsoft, Power Query parameters: https://learn.microsoft.com/en-us/power-query/power-query-query-parameters
 
-We acknowledge AI-assisted support for selected DAX expressions and documentation editing. The report contains the academic references and each student's contribution statement.
+The report contains the academic references and each student's contribution statement.
