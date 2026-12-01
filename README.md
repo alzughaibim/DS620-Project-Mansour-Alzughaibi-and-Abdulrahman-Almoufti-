@@ -2,7 +2,7 @@
 
 ### DS620 - Data Visualization | Power BI
 
-**A three-page visual story of Saudi point-of-sale activity across national trends, cities, and economic sectors.**
+**This three-page Power BI report tracks Saudi point-of-sale (POS) activity nationwide and compares spending across cities and sectors.**
 
 **Mansour Alzughaibi and Abdulrahman Almoufti**  
 College of Computing and Informatics, Prince Musaid Bin Abdulrahman University  
@@ -24,7 +24,7 @@ Semester 1 - 2026/2027 | CRN 11656
 | Tool | Microsoft Power BI Desktop |
 | Audience | Economic analysts, retail planners, and public-sector decision-makers |
 
-How did POS activity vary over time, where was it concentrated, and did value and transaction count identify the same priorities? The analysis covers a fixed historical snapshot of POS activity.
+How did POS activity vary over time, where was it concentrated, and did value and transaction count identify the same priorities? We used a fixed historical snapshot to answer these questions.
 
 ## Main findings
 
@@ -37,7 +37,7 @@ How did POS activity vary over time, where was it concentrated, and did value an
 | Riyadh + Jeddah share of national POS value | **48.24%** |
 | Highest weekly POS value | SAR **17.016822 billion**, week starting **28 December 2025** |
 
-**Food & Beverages** led POS value among named sectors. **Restaurants & Cafe** led transaction count. The full-sector totals retain the residual **Others** category. See the [model notes](PowerBI_Model_Notes.md) for the reconciliation differences between aggregates.
+Among named sectors, **Food & Beverages** had the highest POS value and **Restaurants & Cafe** had the most transactions. The full-sector totals include the residual **Others** category. The [model notes](PowerBI_Model_Notes.md) document how the totals differ across aggregation levels.
 
 <a name="dashboard-preview"></a>
 
@@ -45,9 +45,9 @@ How did POS activity vary over time, where was it concentrated, and did value an
 
 | Page | Question | Main views |
 | --- | --- | --- |
-| **Overview** | What is happening nationally? | National KPIs, weekly value and volume trends, city comparison, and period insight |
+| **Overview** | What is happening nationally? | National KPIs, weekly trends in value and volume, a city comparison, and a finding for the selected period |
 | **Cities** | Where is POS activity concentrated? | City ranking, weekly trend, value-volume scatter, and city KPIs |
-| **Sectors** | Which economic activities drive POS spending? | Main-sector ranking, weekly trend, value-volume scatter, and week-start-month matrix |
+| **Sectors** | Which economic activities drive POS spending? | Main-sector ranking, weekly trend, value-volume scatter, and a matrix grouped by week-start month |
 
 ### Cities
 
@@ -57,7 +57,7 @@ How did POS activity vary over time, where was it concentrated, and did value an
 
 [![Sectors page with sector comparisons, weekly trend, and month grouping](Dashboard_Screenshots/03_Sectors.png)](Dashboard_Screenshots/03_Sectors.png)
 
-The previews show all 39 weeks with slicers set to **All**. Open the [Power BI dashboard](DS620_POS_Project.pbix) in Power BI Desktop to interact with it. The Month slicer is synchronized across pages. The City and Sector slicers apply to their respective pages.
+The previews cover all 39 weeks, with every slicer set to **All**. To change the selections, open the [Power BI dashboard](DS620_POS_Project.pbix) in Power BI Desktop. The Month slicer stays in sync across pages. The City slicer applies on Cities, and the Sector slicer applies on Sectors.
 
 ## Files and downloads
 
@@ -74,28 +74,28 @@ The previews show all 39 weeks with slicers set to **All**. Open the [Power BI d
 
 ## Open the project
 
-1. Download or clone the repository and extract it locally.
-2. Open **DS620_POS_Project.pbix** in Microsoft Power BI Desktop on Windows. The saved report contains imported data.
+1. Clone the repository or download the ZIP and extract it locally.
+2. Open **DS620_POS_Project.pbix** in Microsoft Power BI Desktop on Windows. The report opens with the data already imported.
 3. To refresh, open **Transform data > Home > Manage Parameters**. Set `POS_Source_File` to the full path of `DS620_POS_Source.xlsx`.
-4. Select **Close & Apply**, then **Refresh**. The source is the `POS_Data` table on the `POS_Raw` worksheet.
+4. Select **Close & Apply**, then **Refresh**. Power BI reads the `POS_Data` table on the `POS_Raw` worksheet.
 
-To reproduce the December 2025 example, choose **December 2025** in the Month slicer and **Riyadh** on Cities. The expected value is **SAR 19.302502 billion** for Riyadh, or **34.56%** of **SAR 55.844565 billion** nationally.
+To reproduce the December 2025 example, choose **December 2025** in the Month slicer and **Riyadh** on Cities. Riyadh should show **SAR 19.302502 billion**, which is **34.56%** of the national total of **SAR 55.844565 billion**.
 
-For editable report and model files, open [DS620_POS_Project.pbip](Powerbi%20Project/DS620_POS_Project.pbip) and follow the [project guide](Powerbi%20Project/START_HERE.md).
+To edit the report or model, open [DS620_POS_Project.pbip](Powerbi%20Project/DS620_POS_Project.pbip) and follow the [project guide](Powerbi%20Project/START_HERE.md).
 
 ## Interpretation boundaries
 
-- National, city, and sector aggregates are separate views of the same POS activity.
-- City totals are unadjusted for population. The source provides city and sector totals separately.
-- Monthly columns group whole weeks by their starting date. June 2025 and March 2026 cover partial months.
+- The national, city, and sector totals describe the same POS activity at different levels.
+- The source reports city and sector totals separately. The city totals are shown without a population adjustment.
+- Each monthly column groups whole weeks by the date they started. The data cover only part of June 2025 and March 2026.
 - Average ticket is total value divided by total transactions.
-- A later portal download can include additional observations or revisions.
+- A newer download from the portal may include more observations or revisions to the data.
 
 ## Sources, attribution, and contributions
 
-The statistics come from the [Saudi Central Bank (SAMA)](https://sama.gov.sa/en-US/Statistics/Indices/pages/pos.aspx) and were distributed by the [KAPSARC Data Portal](https://data.kapsarc.org/explore/dataset/detailed-point-of-sale-transactions-by-sector-and-city/). The report contains the full project references. The portal lists the dataset as Public Domain with SAMA attribution. [SAMA terms](https://www.sama.gov.sa/en-us/pages/privacypolicy.aspx).
+The [Saudi Central Bank (SAMA)](https://sama.gov.sa/en-US/Statistics/Indices/pages/pos.aspx) provided the statistics. The [KAPSARC Data Portal](https://data.kapsarc.org/explore/dataset/detailed-point-of-sale-transactions-by-sector-and-city/) distributed the dataset and lists it as Public Domain with attribution to SAMA. The report contains the full project references. [SAMA terms](https://www.sama.gov.sa/en-us/pages/privacypolicy.aspx).
 
 | Team member | Contribution |
 | --- | --- |
 | **Abdulrahman Almoufti** | Data preparation, Power BI dashboard development, and analysis |
-| **Mansour Alzughaibi** | Academic report and presentation, and review of Power BI dashboard development and analysis |
+| **Mansour Alzughaibi** | Prepared the academic report and presentation. Reviewed the development of the Power BI dashboard and the analysis. |
