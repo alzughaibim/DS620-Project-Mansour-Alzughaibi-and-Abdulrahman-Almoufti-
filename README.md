@@ -98,6 +98,6 @@ The statistics come from the [Saudi Central Bank (SAMA)](https://sama.gov.sa/en-
 | Team member | Contribution |
 | --- | --- |
 | **Abdulrahman Almoufti** | Data preparation, Power BI dashboard development, and analysis |
-| **Mansour Alzughaibi** | Academic report and presentation |
+| **Mansour Alzughaibi** | Academic report and presentation, and review of Power BI dashboard development and analysis |
 
 Source workbook SHA-256 `ce4756054356d6bd84649c3dd832108ff42ff93ed4c2cee47c27e0320339f75a`.
