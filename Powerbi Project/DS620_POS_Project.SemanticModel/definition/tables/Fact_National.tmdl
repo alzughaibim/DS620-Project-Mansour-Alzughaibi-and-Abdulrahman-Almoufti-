@@ -1,0 +1,152 @@
+table Fact_National
+	lineageTag: ec815c5d-e7f8-4442-bc51-dede919f699c
+
+	measure 'National POS Value SAR' = SUM(Fact_National[POSValueK_SAR]) * 1000
+		formatString: #,##0
+		lineageTag: 7a926fe5-3a3d-4fa6-b605-02354ddaa128
+
+	measure 'National POS Value B' = DIVIDE([National POS Value SAR], 1000000000)
+		formatString: 0.00
+		lineageTag: e01e7a97-ae0f-424e-9fee-37f48647a0cd
+
+	measure 'National Transactions' = SUM(Fact_National[TransactionsK]) * 1000
+		formatString: #,##0
+		lineageTag: 9525210f-f0eb-417c-8445-cbc9831c3529
+
+	measure 'National Transactions B' = DIVIDE([National Transactions], 1000000000)
+		formatString: 0.00
+		lineageTag: 0d4b37bd-ee13-46d7-95f2-eaa8858dfd28
+
+	measure 'Average Ticket SAR' = DIVIDE([National POS Value SAR], [National Transactions])
+		formatString: 0.00
+		lineageTag: 90031d83-3923-4fa0-a55f-fa5280f30a0a
+
+	measure 'Latest Week WoW %' = VAR LatestWeek = MAX(Fact_National[WeekStart]) RETURN DIVIDE(CALCULATE(MAX(Fact_National[POSValueChangePct]), Fact_National[WeekStart] = LatestWeek), 100)
+		formatString: 0.0%
+		lineageTag: 08df3dff-c78a-40db-99e8-2ca5732dc284
+
+	measure 'Peak Weekly POS B' = DIVIDE(MAX(Fact_National[POSValueK_SAR]), 1000000)
+		formatString: 0.00
+		lineageTag: fc98683a-78cc-4dfb-8c43-ce6af4c3552c
+
+	/// Observed week-start dates in the current date filter. The span can contain gaps after nonconsecutive month selections.
+	measure 'DS620 Selected Period' =
+			VAR ObservedWeeks =
+			    FILTER(VALUES('DimDate'[Date]), NOT ISBLANK(CALCULATE([National POS Value B])))
+			VAR WeekCount = COUNTROWS(ObservedWeeks)
+			RETURN
+			    IF(
+			        WeekCount = 0,
+			        "No observed weeks in this selection",
+			        FORMAT(WeekCount, "0") & " observed weeks | " &
+			        FORMAT(MINX(ObservedWeeks, 'DimDate'[Date]), "dd MMM yyyy") & " to " &
+			        FORMAT(MAXX(ObservedWeeks, 'DimDate'[Date]), "dd MMM yyyy")
+			    )
+		displayFolder: DS620 Display
+		lineageTag: 132287ed-95d8-5bfb-b95c-5bb8a57f2cc8
+
+	/// Selection-aware peak-week title. Equal peaks are resolved to the earliest observed week.
+	measure 'DS620 National Trend Title' =
+			VAR ObservedWeeks =
+			    FILTER(
+			        ADDCOLUMNS(VALUES('DimDate'[Date]), "__ValueB", [National POS Value B]),
+			        NOT ISBLANK([__ValueB])
+			    )
+			VAR PeakWeek = TOPN(1, ObservedWeeks, [__ValueB], DESC, 'DimDate'[Date], ASC)
+			RETURN
+			    IF(
+			        COUNTROWS(ObservedWeeks) = 0,
+			        "Weekly national POS value | No data",
+			        "Peak selected week: " & FORMAT(MAXX(PeakWeek, 'DimDate'[Date]), "dd MMM yyyy") &
+			        " | SAR " & FORMAT(MAXX(PeakWeek, [__ValueB]), "0.000") & "B"
+			    )
+		displayFolder: DS620 Display
+		lineageTag: 408e63b6-cd17-542c-b7b0-b277161db01b
+
+	/// Identifies the observed week represented by the latest week-on-week card.
+	measure 'DS620 Latest Week Subtitle' =
+			VAR LatestWeek = MAX('Fact_National'[WeekStart])
+			RETURN
+			    IF(
+			        ISBLANK(LatestWeek),
+			        "No observed week",
+			        "Week starting " & FORMAT(LatestWeek, "dd MMM yyyy")
+			    )
+		displayFolder: DS620 Display
+		lineageTag: f10a6682-2c4f-594b-9e65-857941067098
+
+	/// National narrative recomputed for the selected dates. City-bar selections do not filter this national panel.
+	measure 'DS620 Overview Insight' =
+			VAR NationalValue = [National POS Value SAR]
+			VAR RiyadhValue =
+			    CALCULATE([City POS Value SAR], REMOVEFILTERS('Fact_City'[City]), 'Fact_City'[City] = "Riyadh")
+			VAR TwoCityValue =
+			    CALCULATE([City POS Value SAR], REMOVEFILTERS('Fact_City'[City]), 'Fact_City'[City] IN { "Riyadh", "Jeddah" })
+			VAR ObservedWeeks =
+			    FILTER(
+			        ADDCOLUMNS(VALUES('DimDate'[Date]), "__ValueB", [National POS Value B]),
+			        NOT ISBLANK([__ValueB])
+			    )
+			VAR PeakWeek = TOPN(1, ObservedWeeks, [__ValueB], DESC, 'DimDate'[Date], ASC)
+			RETURN
+			    IF(
+			        ISBLANK(NationalValue) || NationalValue = 0,
+			        "No national POS data in this selection.",
+			        "Riyadh: " & FORMAT(DIVIDE(RiyadhValue, NationalValue), "0.00%") &
+			        " of national POS value. Riyadh + Jeddah: " & FORMAT(DIVIDE(TwoCityValue, NationalValue), "0.00%") &
+			        ". Peak selected week: " & FORMAT(MAXX(PeakWeek, 'DimDate'[Date]), "dd MMM yyyy") &
+			        " (SAR " & FORMAT(MAXX(PeakWeek, [__ValueB]), "0.000") & "B). POS activity is not all consumer spending."
+			    )
+		displayFolder: DS620 Display
+		lineageTag: 5beee1b3-34d6-54e7-8d1f-afd3462038b6
+
+	column WeekStart
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a73c455d-2df9-4d9d-b4f8-2d8b338dcdfd
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TransactionsK
+		dataType: double
+		lineageTag: d3981754-ba3d-4b09-a47b-c47cdcf35a94
+		summarizeBy: sum
+		sourceColumn: TransactionsK
+
+	column TransactionsChangePct
+		dataType: double
+		lineageTag: 21a307dd-f048-424a-8b14-3aa5b96777ff
+		summarizeBy: sum
+		sourceColumn: TransactionsChangePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column POSValueK_SAR
+		dataType: double
+		lineageTag: 8789b8fb-ea79-4271-bd2f-c678dc4f403d
+		summarizeBy: sum
+		sourceColumn: POSValueK_SAR
+
+	column POSValueChangePct
+		dataType: double
+		lineageTag: 7a9639b8-ee89-416d-8de8-1e9a7cfb4739
+		summarizeBy: sum
+		sourceColumn: POSValueChangePct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_National = m
+		mode: import
+		source =
+				let
+				    Raw = POS_Raw,
+				    Relevant = Table.SelectRows(Raw, each [City] = "Total" and [Sectors] = "20.Total"),
+				    Selected = Table.SelectColumns(Relevant, {"Starting date", "Indicator", "value"}),
+				    Pivoted = Table.Pivot(Selected, {"Number of Transactions (In Thousand)", "Number of Transactions Change %", "Value of Transactions (In Thousand SAR)", "Value of Transactions Change %"}, "Indicator", "value", List.Sum),
+				    Named = Table.RenameColumns(Pivoted, {{"Number of Transactions (In Thousand)", "TransactionsK"}, {"Number of Transactions Change %", "TransactionsChangePct"}, {"Value of Transactions (In Thousand SAR)", "POSValueK_SAR"}, {"Value of Transactions Change %", "POSValueChangePct"}} & {{"Starting date", "WeekStart"}}),
+				    Types = Table.TransformColumnTypes(Named, {{"WeekStart", type date}, {"TransactionsK", type number}, {"TransactionsChangePct", type number}, {"POSValueK_SAR", type number}, {"POSValueChangePct", type number}})
+				in
+				    Types
+

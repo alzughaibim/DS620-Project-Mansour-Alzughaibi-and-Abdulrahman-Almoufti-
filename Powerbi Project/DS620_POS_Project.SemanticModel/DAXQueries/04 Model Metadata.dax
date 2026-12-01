@@ -1,0 +1,2 @@
+// Read-only measure definitions. Run INFO.VIEW.RELATIONSHIPS() separately to inspect relationships.
+EVALUATE INFO.VIEW.MEASURES()

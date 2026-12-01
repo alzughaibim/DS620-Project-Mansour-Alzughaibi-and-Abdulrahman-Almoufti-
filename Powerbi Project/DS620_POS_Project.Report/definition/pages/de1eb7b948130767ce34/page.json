@@ -1,0 +1,170 @@
+{
+  "name": "de1eb7b948130767ce34",
+  "displayName": "Overview",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "visualInteractions": [
+    {
+      "source": "bfae7ae596b5985fcf66",
+      "target": "fe22f2948e637087d0eb",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bfae7ae596b5985fcf66",
+      "target": "0273f4f898d3b65f0c3a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bfae7ae596b5985fcf66",
+      "target": "d5a9ac68dabaa862e45d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bfae7ae596b5985fcf66",
+      "target": "7d371b970de7e0d5df7e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bfae7ae596b5985fcf66",
+      "target": "8a518738bbe12066e31c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bfae7ae596b5985fcf66",
+      "target": "09505106e9c2de2ea74b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bfae7ae596b5985fcf66",
+      "target": "5f7d594f45deeba8991a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bfae7ae596b5985fcf66",
+      "target": "f7581023ba538c8ef5ae",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fe22f2948e637087d0eb",
+      "target": "0273f4f898d3b65f0c3a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fe22f2948e637087d0eb",
+      "target": "d5a9ac68dabaa862e45d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fe22f2948e637087d0eb",
+      "target": "7d371b970de7e0d5df7e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fe22f2948e637087d0eb",
+      "target": "8a518738bbe12066e31c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fe22f2948e637087d0eb",
+      "target": "09505106e9c2de2ea74b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fe22f2948e637087d0eb",
+      "target": "5f7d594f45deeba8991a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fe22f2948e637087d0eb",
+      "target": "f7581023ba538c8ef5ae",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fe22f2948e637087d0eb",
+      "target": "bfae7ae596b5985fcf66",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d5a9ac68dabaa862e45d",
+      "target": "fe22f2948e637087d0eb",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5a9ac68dabaa862e45d",
+      "target": "0273f4f898d3b65f0c3a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5a9ac68dabaa862e45d",
+      "target": "7d371b970de7e0d5df7e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5a9ac68dabaa862e45d",
+      "target": "8a518738bbe12066e31c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5a9ac68dabaa862e45d",
+      "target": "09505106e9c2de2ea74b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5a9ac68dabaa862e45d",
+      "target": "5f7d594f45deeba8991a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5a9ac68dabaa862e45d",
+      "target": "f7581023ba538c8ef5ae",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5a9ac68dabaa862e45d",
+      "target": "bfae7ae596b5985fcf66",
+      "type": "NoFilter"
+    },
+    {
+      "source": "09505106e9c2de2ea74b",
+      "target": "fe22f2948e637087d0eb",
+      "type": "DataFilter"
+    },
+    {
+      "source": "09505106e9c2de2ea74b",
+      "target": "0273f4f898d3b65f0c3a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "09505106e9c2de2ea74b",
+      "target": "d5a9ac68dabaa862e45d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "09505106e9c2de2ea74b",
+      "target": "7d371b970de7e0d5df7e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "09505106e9c2de2ea74b",
+      "target": "8a518738bbe12066e31c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "09505106e9c2de2ea74b",
+      "target": "5f7d594f45deeba8991a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "09505106e9c2de2ea74b",
+      "target": "f7581023ba538c8ef5ae",
+      "type": "DataFilter"
+    },
+    {
+      "source": "09505106e9c2de2ea74b",
+      "target": "bfae7ae596b5985fcf66",
+      "type": "NoFilter"
+    }
+  ]
+}

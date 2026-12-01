@@ -1,0 +1,62 @@
+table DimDate
+	lineageTag: ea96100c-ea82-4848-8830-9d5ed26cccb7
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 58617c73-c962-444c-a239-b4ba8088cf5e
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: d9846451-276c-4117-9c18-6f9c0fb35ac4
+			defaultHierarchy: LocalDateTable_ed37612d-78ad-4c6a-963f-b1c7b56616a3.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		lineageTag: 103544bd-f74e-4da1-b983-6cc29a4d2091
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: a2519656-a4d1-42ca-bf65-218b20333d07
+		summarizeBy: none
+		sourceColumn: Month
+
+	column MonthYear
+		dataType: string
+		lineageTag: 3d4ba99f-43a8-4d35-b14a-b9a65a43639b
+		summarizeBy: none
+		sourceColumn: MonthYear
+		sortByColumn: MonthSort
+
+	column MonthSort
+		dataType: int64
+		lineageTag: c42c0a43-e479-4df9-9065-bdc3c115fa19
+		summarizeBy: sum
+		sourceColumn: MonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    FirstDate = #date(2025, 6, 29),
+				    LastDate = #date(2026, 3, 22),
+				    Dates = List.Dates(FirstDate, Duration.Days(LastDate - FirstDate) + 1, #duration(1,0,0,0)),
+				    Source = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+				    AsDate = Table.TransformColumnTypes(Source, {{"Date", type date}}),
+				    WithYear = Table.AddColumn(AsDate, "Year", each Date.Year([Date]), Int64.Type),
+				    WithMonth = Table.AddColumn(WithYear, "Month", each Date.ToText([Date], "MMM", "en-US"), type text),
+				    WithMonthYear = Table.AddColumn(WithMonth, "MonthYear", each Date.ToText([Date], "MMM yyyy", "en-US"), type text),
+				    WithMonthSort = Table.AddColumn(WithMonthYear, "MonthSort", each Date.Year([Date])*100 + Date.Month([Date]), Int64.Type)
+				in
+				    WithMonthSort
+

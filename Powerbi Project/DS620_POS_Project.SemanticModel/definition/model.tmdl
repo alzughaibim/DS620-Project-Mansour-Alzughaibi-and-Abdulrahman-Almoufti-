@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DimDate","Fact_National","Fact_City","Fact_Sector","POS_Source_File","POS_Raw"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimDate
+ref table Fact_National
+ref table Fact_City
+ref table Fact_Sector
+ref table DateTableTemplate_c4e4dc0f-d10a-4551-9463-d53d0d9fdcb3
+ref table LocalDateTable_ed37612d-78ad-4c6a-963f-b1c7b56616a3
+

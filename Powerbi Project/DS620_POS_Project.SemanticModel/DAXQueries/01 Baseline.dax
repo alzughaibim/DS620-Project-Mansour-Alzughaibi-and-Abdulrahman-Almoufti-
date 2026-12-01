@@ -1,0 +1,15 @@
+// Read-only query. These values are evaluated by Desktop, not by the local source review.
+EVALUATE
+ROW(
+    "National POS value B", [National POS Value B],
+    "National transactions B", [National Transactions B],
+    "All city categories B", [City POS Value B],
+    "All main sectors B", [Sector POS Value B],
+    "City share of national", [City Share %],
+    "National fact rows", COUNTROWS('Fact_National'),
+    "City fact rows", COUNTROWS('Fact_City'),
+    "Sector fact rows", COUNTROWS('Fact_Sector'),
+    "City scope", [DS620 City Scope],
+    "Sector scope", [DS620 Sector Scope],
+    "Period", [DS620 Selected Period]
+)

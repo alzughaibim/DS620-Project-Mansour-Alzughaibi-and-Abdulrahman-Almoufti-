@@ -1,0 +1,32 @@
+{
+  "name": "SaudiPOSTheme-9c84e2fd.json",
+  "dataColors": [
+    "#087C75",
+    "#D3A143",
+    "#3F91A0",
+    "#69AC9C",
+    "#7391A2",
+    "#A1B3BF",
+    "#5E6B7A"
+  ],
+  "background": "#F6F8F9",
+  "foreground": "#20313A",
+  "tableAccent": "#087C75",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 16,
+      "color": "#103C45"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#103C45"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#5C6F78"
+    }
+  }
+}

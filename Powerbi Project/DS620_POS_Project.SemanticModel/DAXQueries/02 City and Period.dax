@@ -1,0 +1,16 @@
+// Read-only December 2025 and Riyadh check.
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "National B", [National POS Value B],
+        "Riyadh B", [City POS Value B],
+        "Riyadh transactions B", [DS620 City Transactions B],
+        "Riyadh national share", [City Share %],
+        "City scope", [DS620 City Scope],
+        "City trend title", [DS620 City Trend Title],
+        "City insight", [DS620 Cities Insight],
+        "Period", [DS620 Selected Period]
+    ),
+    'Fact_City'[City] = "Riyadh",
+    FILTER(ALL('DimDate'), 'DimDate'[Date] >= DATE(2025,12,1) && 'DimDate'[Date] < DATE(2026,1,1))
+)

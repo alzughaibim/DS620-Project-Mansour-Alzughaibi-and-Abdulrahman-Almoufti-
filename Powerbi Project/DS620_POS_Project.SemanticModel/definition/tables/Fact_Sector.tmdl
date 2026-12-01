@@ -1,0 +1,198 @@
+table Fact_Sector
+	lineageTag: 24a6a4a9-3d0c-43c3-95a6-bd65aca85874
+
+	measure 'Sector POS Value SAR' = SUM(Fact_Sector[POSValueK_SAR]) * 1000
+		formatString: #,##0
+		lineageTag: bd346b9c-4d1d-445b-8783-ad8c95d94824
+
+	measure 'Sector POS Value B' = DIVIDE([Sector POS Value SAR], 1000000000)
+		formatString: 0.00
+		lineageTag: ca3ffe84-229f-4070-8ee9-402a2f10d8fa
+
+	measure 'Sector Transactions' = SUM(Fact_Sector[TransactionsK]) * 1000
+		formatString: #,##0
+		lineageTag: 4acbe35d-dc8c-4b8e-8942-abff1f243a6a
+
+	measure 'Sector Transactions M' = DIVIDE([Sector Transactions], 1000000)
+		formatString: 0.00
+		lineageTag: 03664660-9e13-4287-ab6f-d82d72efb927
+
+	measure 'Sector Average Ticket SAR' = DIVIDE([Sector POS Value SAR], [Sector Transactions])
+		formatString: 0.00
+		lineageTag: 442a97f3-b6f1-43ee-80e9-017448593fbb
+
+	measure 'Sector Share of National %' = DIVIDE([Sector POS Value SAR], [National POS Value SAR])
+		formatString: 0.0%
+		lineageTag: 78a48667-08b5-462f-8dd2-a73553f00117
+
+	/// Distinguishes single, multiple, and all main-sector states; the all-sector total is not labelled as the national series.
+	measure 'DS620 Sector Scope' =
+			VAR SectorCount = COUNTROWS(VALUES('Fact_Sector'[SectorLabel]))
+			VAR AllSectorCount =
+			    CALCULATE(
+			        DISTINCTCOUNT('Fact_Sector'[SectorLabel]),
+			        REMOVEFILTERS('Fact_Sector'[SectorLabel]),
+			        REMOVEFILTERS('Fact_Sector'[Sector]),
+			        REMOVEFILTERS('Fact_Sector'[SectorOrder])
+			    )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        SectorCount = 0, "No sector data",
+			        SectorCount = 1, SELECTEDVALUE('Fact_Sector'[SectorLabel]),
+			        SectorCount < AllSectorCount, "Selected sectors (" & FORMAT(SectorCount, "0") & ")",
+			        "All main sectors (" & FORMAT(SectorCount, "0") & ")"
+			    )
+		displayFolder: DS620 Display
+		lineageTag: 1c4063d3-4a79-533d-83c1-7d5e40b39686
+
+	/// Sectors trend title bound to the current sector filter context.
+	measure 'DS620 Sector Trend Title' = "Weekly POS value | " & [DS620 Sector Scope] & " | SAR billion"
+		displayFolder: DS620 Display
+		lineageTag: 75fba6fd-d35f-5980-a2a5-fa9e75690192
+
+	/// Selection-aware sector narrative. Others is excluded only from the named-sector ranking, never from data or totals.
+	measure 'DS620 Sectors Insight' =
+			
+			VAR SectorRows =
+			    FILTER(
+			        ADDCOLUMNS(
+			            VALUES('Fact_Sector'[SectorLabel]),
+			            "__ValueB", [Sector POS Value B],
+			            "__CountM", [Sector Transactions M]
+			        ),
+			        NOT ISBLANK([__ValueB])
+			    )
+			
+			VAR NamedSectors =
+			    FILTER(
+			        SectorRows,
+			        LOWER('Fact_Sector'[SectorLabel]) <> "others"
+			    )
+			
+			VAR TopValue =
+			    TOPN(
+			        1,
+			        NamedSectors,
+			        [__ValueB], DESC,
+			        'Fact_Sector'[SectorLabel], ASC
+			    )
+			
+			VAR TopSectorByTransactions =
+			    TOPN(
+			        1,
+			        NamedSectors,
+			        [__CountM], DESC,
+			        'Fact_Sector'[SectorLabel], ASC
+			    )
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			
+			        COUNTROWS(SectorRows) = 0,
+			            "No sector data in the current selection.",
+			
+			        COUNTROWS(SectorRows) = 1,
+			            [DS620 Sector Scope]
+			                & ": SAR "
+			                & FORMAT([Sector POS Value B], "0.000")
+			                & "B from "
+			                & FORMAT([Sector Transactions M], "#,0.000")
+			                & "M transactions; average ticket SAR "
+			                & FORMAT([Sector Average Ticket SAR], "0.00")
+			                & ".",
+			
+			        COUNTROWS(NamedSectors) = 0,
+			            "Only residual categories are selected; "
+			                & "no named-sector ranking is available.",
+			
+			        MAXX(
+			            TopValue,
+			            'Fact_Sector'[SectorLabel]
+			        )
+			            & " leads POS value; "
+			            & MAXX(
+			                TopSectorByTransactions,
+			                'Fact_Sector'[SectorLabel]
+			            )
+			            & " leads transaction count among selected named sectors. "
+			            & "Others is excluded from this ranking; "
+			            & "totals follow the current filters."
+			    )
+		displayFolder: DS620 Display
+		lineageTag: eb7e4fc8-3e07-57bd-b7d8-bdbc7e0c89e1
+
+	column WeekStart
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 41c5e799-ea5c-4d75-9e59-bcd616acbdd3
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Sector
+		dataType: string
+		lineageTag: 1db08cd5-43fd-44fb-88e6-95693745572c
+		summarizeBy: none
+		sourceColumn: Sector
+
+	column TransactionsK
+		dataType: double
+		lineageTag: 86a12765-7ee9-42e4-94af-136ca62a0b36
+		summarizeBy: sum
+		sourceColumn: TransactionsK
+
+	column TransactionsChangePct
+		dataType: double
+		lineageTag: 56d2882f-3469-4c39-839a-811d227b4247
+		summarizeBy: sum
+		sourceColumn: TransactionsChangePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column POSValueK_SAR
+		dataType: double
+		lineageTag: 5fcdc634-3fba-4cac-9475-969e68e3a465
+		summarizeBy: sum
+		sourceColumn: POSValueK_SAR
+
+	column POSValueChangePct
+		dataType: double
+		lineageTag: 3d9b563d-3e86-441a-8074-2f2194cade3c
+		summarizeBy: sum
+		sourceColumn: POSValueChangePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column SectorLabel
+		dataType: string
+		lineageTag: 343f1ce3-4bdf-43f2-a829-bbe9917bc8ea
+		summarizeBy: none
+		sourceColumn: SectorLabel
+		sortByColumn: SectorOrder
+
+	column SectorOrder
+		dataType: int64
+		lineageTag: 6301e680-b1e4-475c-b457-0b5d8c750f7a
+		summarizeBy: sum
+		sourceColumn: SectorOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Sector = m
+		mode: import
+		source =
+				let
+				    Raw = POS_Raw,
+				    Relevant = Table.SelectRows(Raw, each [City] = "Total" and [Sectors] <> "20.Total" and List.Count(Text.Split([Sectors], ".")) = 2),
+				    Selected = Table.SelectColumns(Relevant, {"Starting date", "Sectors", "Indicator", "value"}),
+				    Pivoted = Table.Pivot(Selected, {"Number of Transactions (In Thousand)", "Number of Transactions Change %", "Value of Transactions (In Thousand SAR)", "Value of Transactions Change %"}, "Indicator", "value", List.Sum),
+				    Named = Table.RenameColumns(Pivoted, {{"Number of Transactions (In Thousand)", "TransactionsK"}, {"Number of Transactions Change %", "TransactionsChangePct"}, {"Value of Transactions (In Thousand SAR)", "POSValueK_SAR"}, {"Value of Transactions Change %", "POSValueChangePct"}} & {{"Starting date", "WeekStart"}, {"Sectors", "Sector"}}),
+				    WithSectorLabel = Table.AddColumn(Named, "SectorLabel", each Text.Trim(Text.AfterDelimiter([Sector], ".")), type text),
+				    WithSectorOrder = Table.AddColumn(WithSectorLabel, "SectorOrder", each Int64.From(Number.FromText(Text.BeforeDelimiter([Sector], "."))), Int64.Type),
+				    Types = Table.TransformColumnTypes(WithSectorOrder, {{"WeekStart", type date}, {"TransactionsK", type number}, {"TransactionsChangePct", type number}, {"POSValueK_SAR", type number}, {"POSValueChangePct", type number}})
+				in
+				    Types
+

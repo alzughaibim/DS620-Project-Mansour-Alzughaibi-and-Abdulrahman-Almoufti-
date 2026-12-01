@@ -1,0 +1,145 @@
+table Fact_City
+	lineageTag: 239a8de4-19e1-4669-8fa4-27a63281a1c8
+
+	measure 'City POS Value SAR' = SUM(Fact_City[POSValueK_SAR]) * 1000
+		formatString: #,##0
+		lineageTag: 4c381561-2a87-4fa6-9574-f96799ece42d
+
+	measure 'City POS Value B' = DIVIDE([City POS Value SAR], 1000000000)
+		formatString: 0.00
+		lineageTag: f69568b1-9f6c-4213-8f06-5dea27e89527
+
+	measure 'City Transactions' = SUM(Fact_City[TransactionsK]) * 1000
+		formatString: #,##0
+		lineageTag: 6d760fc7-1c01-41d2-bc0c-63ccf610b7d9
+
+	measure 'City Transactions M' = DIVIDE([City Transactions], 1000000)
+		formatString: 0.00
+		lineageTag: c5cebe27-d6bb-4e3b-9969-a1c5f0d8349b
+
+	measure 'City Average Ticket SAR' = DIVIDE([City POS Value SAR], [City Transactions])
+		formatString: 0.00
+		lineageTag: 3db1921e-4aca-461d-82a2-f98483daaeae
+
+	/// Share of the official national series for the same selected dates; includes source rounding/reconciliation differences.
+	measure 'City Share %' = DIVIDE([City POS Value SAR], [National POS Value SAR])
+		formatString: 0.0%
+		lineageTag: a7fc8cf5-7cbe-44dd-948b-e6832b3e130f
+
+	measure 'City Rank' = RANKX(ALLSELECTED(Fact_City[City]), [City POS Value SAR], , DESC, DENSE)
+		formatString: 0
+		lineageTag: 750f4bc9-d62b-4ba4-803e-cd271c754b6f
+
+	/// Distinguishes no-data, one-city, multi-city, and all-category states. Others is a residual category, not a single city.
+	measure 'DS620 City Scope' =
+			VAR CityCount = COUNTROWS(VALUES('Fact_City'[City]))
+			VAR AllCityCount = CALCULATE(DISTINCTCOUNT('Fact_City'[City]), REMOVEFILTERS('Fact_City'[City]))
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        CityCount = 0, "No city data",
+			        CityCount = 1, SELECTEDVALUE('Fact_City'[City]),
+			        CityCount < AllCityCount, "Selected city categories (" & FORMAT(CityCount, "0") & ")",
+			        "All city categories (" & FORMAT(CityCount, "0") & ")"
+			    )
+		displayFolder: DS620 Display
+		lineageTag: 86f8ede9-27fa-56a6-8b7d-9f415b194374
+
+	/// Cities trend title bound to the actual city filter context.
+	measure 'DS620 City Trend Title' = "Weekly POS value | " & [DS620 City Scope] & " | SAR billion"
+		displayFolder: DS620 Display
+		lineageTag: aa9ddc92-f46a-59b1-bca6-899c6ab8c0c2
+
+	/// City transaction count in billions for the KPI card only; existing scatter plots retain millions.
+	measure 'DS620 City Transactions B' = DIVIDE([City Transactions], 1000000000)
+		formatString: 0.000
+		displayFolder: DS620 Display
+		lineageTag: c2e72c3e-8223-5b13-8e92-afdd00e59a4f
+
+	/// Top two included city categories, or the single selected category, divided by the official national value for the same dates.
+	measure 'DS620 Cities Insight' =
+			VAR CityRows =
+			    FILTER(
+			        ADDCOLUMNS(VALUES('Fact_City'[City]), "__ValueB", [City POS Value B]),
+			        NOT ISBLANK([__ValueB])
+			    )
+			VAR TopTwo = TOPN(2, CityRows, [__ValueB], DESC, 'Fact_City'[City], ASC)
+			VAR CityNames = CONCATENATEX(TopTwo, 'Fact_City'[City], " + ", [__ValueB], DESC, 'Fact_City'[City], ASC)
+			VAR NationalValue = [National POS Value B]
+			VAR NationalShare = DIVIDE(SUMX(TopTwo, [__ValueB]), NationalValue)
+			RETURN
+			    IF(
+			        COUNTROWS(CityRows) = 0 || ISBLANK(NationalShare),
+			        "No city data in the current selection.",
+			        [DS620 City Scope] & ": " & CityNames &
+			        IF(COUNTROWS(TopTwo) = 1, " accounts for ", " account for ") &
+			        FORMAT(NationalShare, "0.00%") &
+			        " of national POS value in the selected period. Compare average tickets as well as transaction volume."
+			    )
+		displayFolder: DS620 Display
+		lineageTag: 4e93082f-2123-55c6-8f0f-87110baa327b
+
+	column WeekStart
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 27903556-7c76-4de8-87ce-a6f1c68441ae
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column City
+		dataType: string
+		lineageTag: f7c219ae-03a5-4625-8d33-5d2aee0264c3
+		summarizeBy: none
+		sourceColumn: City
+
+	column TransactionsK
+		dataType: double
+		lineageTag: 5fdcc0c0-d53e-4dbb-a4a6-021f0ab0f3dc
+		summarizeBy: sum
+		sourceColumn: TransactionsK
+
+	column TransactionsChangePct
+		dataType: double
+		lineageTag: ad6adc57-c02f-43ee-9580-2bca7b024439
+		summarizeBy: sum
+		sourceColumn: TransactionsChangePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column POSValueK_SAR
+		dataType: double
+		lineageTag: a3bf8f4a-71f7-41cb-81c5-4e535a48f76d
+		summarizeBy: sum
+		sourceColumn: POSValueK_SAR
+
+	column POSValueChangePct
+		dataType: double
+		lineageTag: 55f2d609-7bbe-4d9f-ac75-af8ec65c3a0b
+		summarizeBy: sum
+		sourceColumn: POSValueChangePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column CityLocation
+		dataType: string
+		lineageTag: c2262c18-4b6b-4e8f-ba77-e5f163b6947e
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: CityLocation
+
+	partition Fact_City = m
+		mode: import
+		source =
+				let
+				    Raw = POS_Raw,
+				    Relevant = Table.SelectRows(Raw, each [City] <> "Total" and [Sectors] = "Total"),
+				    Selected = Table.SelectColumns(Relevant, {"Starting date", "City", "Indicator", "value"}),
+				    Pivoted = Table.Pivot(Selected, {"Number of Transactions (In Thousand)", "Number of Transactions Change %", "Value of Transactions (In Thousand SAR)", "Value of Transactions Change %"}, "Indicator", "value", List.Sum),
+				    Named = Table.RenameColumns(Pivoted, {{"Number of Transactions (In Thousand)", "TransactionsK"}, {"Number of Transactions Change %", "TransactionsChangePct"}, {"Value of Transactions (In Thousand SAR)", "POSValueK_SAR"}, {"Value of Transactions Change %", "POSValueChangePct"}} & {{"Starting date", "WeekStart"}}),
+				    WithCityLocation = Table.AddColumn(Named, "CityLocation", each if [City] = "Others" then null else [City] & ", Saudi Arabia", type text),
+				    Types = Table.TransformColumnTypes(WithCityLocation, {{"WeekStart", type date}, {"TransactionsK", type number}, {"TransactionsChangePct", type number}, {"POSValueK_SAR", type number}, {"POSValueChangePct", type number}})
+				in
+				    Types
+

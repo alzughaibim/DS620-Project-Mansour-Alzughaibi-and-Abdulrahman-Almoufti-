@@ -1,0 +1,17 @@
+relationship NationalWeekDate
+	fromColumn: Fact_National.WeekStart
+	toColumn: DimDate.Date
+
+relationship CityWeekDate
+	fromColumn: Fact_City.WeekStart
+	toColumn: DimDate.Date
+
+relationship SectorWeekDate
+	fromColumn: Fact_Sector.WeekStart
+	toColumn: DimDate.Date
+
+relationship d9846451-276c-4117-9c18-6f9c0fb35ac4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_ed37612d-78ad-4c6a-963f-b1c7b56616a3.Date
+

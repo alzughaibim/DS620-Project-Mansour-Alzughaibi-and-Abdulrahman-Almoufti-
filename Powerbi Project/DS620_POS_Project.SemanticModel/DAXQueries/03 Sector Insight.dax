@@ -1,0 +1,6 @@
+// Read-only single-sector case, including residual-category handling.
+EVALUATE
+CALCULATETABLE(
+    ROW("Scope", [DS620 Sector Scope], "Value B", [Sector POS Value B], "Insight", [DS620 Sectors Insight]),
+    'Fact_Sector'[SectorLabel] = "Others"
+)

@@ -1,0 +1,16 @@
+expression POS_Source_File = "C:\Users\ABMUF_LAP\OneDrive\الجامعة السعودية الالكترونية\Master\Second Year\Third Semseter\DS-620 data visualization\Project\Project_DS620\DS620_POS_Source.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 641c4b54-d5a9-4032-a250-8cd33d5bb541
+
+	annotation PBI_ResultType = Text
+
+expression POS_Raw =
+		let
+		    Source = Excel.Workbook(File.Contents(POS_Source_File), null, true),
+		    Data = Source{[Item="POS_Data", Kind="Table"]}[Data],
+		    Typed = Table.TransformColumnTypes(Data, {{"Starting date", type date}, {"Indicator", type text}, {"Sectors", type text}, {"City", type text}, {"value", type number}}, "en-US"),
+		    Cleaned = Table.TransformColumns(Typed, {{"Indicator", each Text.Trim(Text.Clean(_)), type text}, {"Sectors", each Text.Trim(Text.Clean(_)), type text}, {"City", each Text.Trim(Text.Clean(_)), type text}}),
+		    Valid = Table.SelectRows(Cleaned, each [#"Starting date"] <> null and [Indicator] <> null and [Sectors] <> null and [City] <> null and [value] <> null)
+		in
+		    Valid
+	lineageTag: 8c10eff6-c320-4138-b516-23ee309331bb
+

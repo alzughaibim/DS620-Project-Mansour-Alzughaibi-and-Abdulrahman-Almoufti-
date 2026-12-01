@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "DS620_POS_Project"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dcd7d633-5053-4b44-af3f-9e78b1b69f76"
+  }
+}

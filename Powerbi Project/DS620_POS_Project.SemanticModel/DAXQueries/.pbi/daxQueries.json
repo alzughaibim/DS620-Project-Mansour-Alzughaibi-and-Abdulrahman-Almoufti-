@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "tabOrder": [
+    "01 Baseline",
+    "02 City and Period",
+    "03 Sector Insight",
+    "04 Model Metadata"
+  ],
+  "defaultTab": "01 Baseline"
+}
