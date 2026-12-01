@@ -1,4 +1,4 @@
-expression POS_Source_File = "C:\Users\ABMUF_LAP\OneDrive\الجامعة السعودية الالكترونية\Master\Second Year\Third Semseter\DS-620 data visualization\Project\Project_DS620\DS620_POS_Source.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression POS_Source_File = "C:\SET_LOCAL_PATH\DS620_POS_Source.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 641c4b54-d5a9-4032-a250-8cd33d5bb541
 
 	annotation PBI_ResultType = Text
